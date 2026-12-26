@@ -1,0 +1,41 @@
+{
+  "name": "glassflow-desktop",
+  "version": "2.7.0",
+  "description": "GlassFlow Browser - Open-Source Chromium Browser",
+  "author": "Ba Labol",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.balabol.glassflow",
+    "productName": "GlassFlow Browser",
+    "electronVersion": "45.8.2",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GlassFlow Browser",
+      "runAfterFinish": true
+    }
+  }
+}
